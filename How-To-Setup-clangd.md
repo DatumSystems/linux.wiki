@@ -1,0 +1,2 @@
+### Why
+Using clangd will compile the kernel in the background and show all errors and warning, similar to ElixirLS.   It's much easier to find and fix bugs while still in the editor, as the alternative is to build the kernel with buildroot, then examine the output for files and line numbers for editing from the separate console window.
