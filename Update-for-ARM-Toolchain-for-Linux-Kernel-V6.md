@@ -89,7 +89,7 @@ cd ../..
 ```
 mkdir -p build/gcc-bootstrap
 cd build/gcc-bootstrap
-../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c,c++ --disable-nls --without-headers --with-newlib       --disable-shared 
+../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c,c++ --disable-nls --without-headers --with-newlib --disable-shared 
 make -j $JOBS all-gcc
 make install-gcc -j $JOBS
 cd ../..
