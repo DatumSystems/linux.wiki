@@ -19,7 +19,7 @@ Command for steps 4&5:
 cp linux.config .config                                   # Use the linux.config from the nerves_system_brick project.
 make ARCH=arm menuconfig                                  # After the config utility opens, save the configuration using the menus.  This will overwrite the .config file.
 cp .config linux.config                                   # We will store the config is the repository.
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- c all    # Build the kernel
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- all    # Build the kernel
 ```
 
 See the wiki page "How To Setup clangd" to configure clangd.
