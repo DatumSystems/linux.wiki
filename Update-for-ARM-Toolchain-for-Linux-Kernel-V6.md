@@ -1,3 +1,4 @@
+
 ### Why
 We current are using a double-forked kernel codebase (torvalds/linux-->STMicroelectronics/linux-->DatumSystems/linux) based on kernel v5.15.145.   We are updating the STMicro Linux ecosystem to from v4.1 to v6.6, primarily for security updates.   STMicro ecosystem v6.6 is based on kernel v6.6.116, and there are a sh'load of structural and code changes between STMicro linux v5 and v6.   We were using a very old Nerves toolchain v1.3.2 (based on GCC v9.2.0) which won't compile kernel v6 cleanly.   
 
@@ -10,6 +11,7 @@ Download and install a newer toolchain, v13.2.0.   The older gcc-arm-linux-gnuea
 
 Building the arm toolchain is based on instructions found at:
 https://linuxvox.com/blog/building-arm-gnu-cross-compiler/
+
 
 1.  Uninstall the older arm toolchain (if installed) & Install required tools (if you don't have them already)
 
@@ -86,29 +88,41 @@ cd ../..
 
 ```
 
-5.2 GCC Bootstrap
+5.2 GCC (Bootstrap)
 
 ```
 mkdir -p build/gcc-bootstrap
 cd build/gcc-bootstrap
-../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c,c++ --disable-nls --without-headers --with-newlib --disable-shared 
+../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c --disable-nls --without-headers --disable-shared  --disable-threads --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libssp --disable-libvtv  --disable-libstdcxx
 make -j $JOBS all-gcc
 make install-gcc -j $JOBS
+make all-target-libgcc -j $JOBS
+make install-target-libgcc -j $JOBS
 cd ../..
 ```
 
 5.3 Linux Headers
+
+```
 cd src/linux-headers
 make ARCH=arm INSTALL_HDR_PATH=$PREFIX/$TARGET headers_install
 cd ../..
+```
 
-5.4 Full GCC 
+5.4 GLIBC
+
+We install glibc into $PREFIX/$TARGET, which acts at the sysroot for the final GCC.
+```
 mkdir -p build/glibc
 cd build/glibc
 ../../src/glibc-2.38/configure --target=$TARGET --prefix=$PREFIX/$TARGET --host=$TARGET --with-headers=$PREFIX/$TARGET/include --enable-multilib --disable-werror
 make -j $JOBS
 make install -j $JOBS
 cd ../..
+```
+
+5.5 GCC (Final)
+```
 mkdir -p build/gcc-final
 cd build/gcc-final
 ../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c,c++ --disable-nls --with-glibc-version=2.38 --with-sysroot=$PREFIX/$TARGET --enable-shared --enable-threads=posix --enable-libatomic
@@ -118,6 +132,16 @@ cd ../..
 
 ```
 
+
+6.  Verify install
+
+```
+$TARGET-gcc --version
+$TARGET-gcc -print-sysroot
+$TARGET-gcc -print-search-dirs | sed -n '1,20p'
+ls $PREFIX/$TARGET/lib
+ls $PREFIX/lib/gcc/$TARGET/13.2.0
+```
 
 
 
