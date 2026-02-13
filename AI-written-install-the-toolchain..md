@@ -2,7 +2,7 @@
 **GCC 13.2.0 · glibc 2.38 · Linux Headers 6.6 · Binutils 2.40**
 
 ## Overview
-We are upgrading our Linux ecosystem from **STMicro v4.1 → v6.6**, which requires a modern cross‑compiler capable of building Linux kernel 6.x and associated userland. The existing Nerves toolchain (GCC 9.2.0) and Ubuntu’s packaged `gcc-arm-linux-gnueabihf` are too old and lack support for required kernel build flags.
+We are upgrading our Linux ecosystem from **STMicro v4.1 → v6.6**, which requires a modern cross‑compiler capable of building Linux kernel 6.x and associated userland. The existing Nerves toolchain (GCC 9.2.0) and Ubuntu’s packaged `gcc-arm-linux-gnueabihf` are too old and lack support for required kernel build flags.   We will install the toolchain locally for use with clangd while doing kernel modifications.
 
 This document describes how to build a modern, optimized **ARM hard‑float (arm-linux-gnueabihf)** toolchain tuned specifically for the **STM32MP157 (Cortex‑A7)**.
 
