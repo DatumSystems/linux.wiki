@@ -59,7 +59,7 @@ contrib/download_prerequisites
 cd ../..
 
 ```
-4.3 Kernel headers
+4.3 Kernel headers & GLIBC
 
 ```
 cd src
