@@ -38,7 +38,7 @@ cd $HOME/arm-toolchain-build
 
 4.  Get source code
 
-    4.1.  Binutils
+4.1.  Binutils
 
 ```
 cd src
@@ -48,7 +48,7 @@ cd ..
 
 ```
 
-    4.2 GCC
+4.2 GCC
 
 ```
 cd src
@@ -60,8 +60,7 @@ contrib/download_prerequisites
 cd ../..
 
 ```
-
-    4.3 Kernel headers
+4.3 Kernel headers
 
 ```
 cd src
@@ -74,7 +73,7 @@ cd ..
 
 5.  Build it all
 
-    5.1 Binutils
+5.1 Binutils
 
 ```
 mkdir -p build/binutils
@@ -91,7 +90,7 @@ cd ../..  # Return to build root
 
 ```
 
-    5.2 GCC/GLIBC (We need to bootstrap the build, so GCC is built twice).
+5.2 GCC/GLIBC (We need to bootstrap the build, so GCC is built twice).
 
 ```
 mkdir -p build/gcc-bootstrap
