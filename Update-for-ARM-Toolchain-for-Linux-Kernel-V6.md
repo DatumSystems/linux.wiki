@@ -42,9 +42,12 @@ cd ..
 4.2 GCC
 ```
 cd src
-wget https://ftp.gnu.org/gnu/binutils/binutils-2.40.tar.xz
-tar xf binutils-2.40.tar.xz
-cd ..
+wget https://ftp.gnu.org/gnu/gcc/gcc-13.2.0/gcc-13.2.0.tar.xz
+tar xf gcc-13.2.0.tar.xz
+# GCC requires prerequisites (GMP, MPFR, MPC); download them via GCC's script:
+cd gcc-13.2.0
+contrib/download_prerequisites
+cd ../..
 
 ```
 4.3 Kernel headers
