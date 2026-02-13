@@ -11,7 +11,7 @@ Usually, the Datum kernel fork is compiled using buildroot or Nerves, which is b
 Commands for steps 1-3
 ```
 sudo apt update
-sudo apt install -y gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf bison flex lzop
+sudo apt install -y gcc-arm-linux-gnueabihf arm-linux-gnueabihf-cpp binutils-arm-linux-gnueabihf bison flex lzop
 ```
 
 Command for steps 4&5:
