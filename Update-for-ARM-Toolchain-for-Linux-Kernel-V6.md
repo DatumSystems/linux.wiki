@@ -93,7 +93,7 @@ cd ../..
 ```
 mkdir -p build/gcc-bootstrap
 cd build/gcc-bootstrap
-../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c --disable-nls --without-headers --disable-shared  --disable-threads --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libssp --disable-libvtv  --disable-libstdcxx
+../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c --disable-nls --without-headers --disable-shared  --disable-threads --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libssp --disable-libvtv  --disable-libstdcxx --with-arch=armv7-a --with-cpu=cortex-a7 --with-fpu=vfpv4-d16 --with-float=hard --with-abi=aapcs-linux
 make -j $JOBS all-gcc
 make install-gcc -j $JOBS
 make all-target-libgcc -j $JOBS
@@ -115,7 +115,7 @@ We install glibc into $PREFIX/$TARGET, which acts at the sysroot for the final G
 ```
 mkdir -p build/glibc
 cd build/glibc
-../../src/glibc-2.38/configure --target=$TARGET --prefix=$PREFIX/$TARGET --host=$TARGET --with-headers=$PREFIX/$TARGET/include --enable-multilib --disable-werror
+../../src/glibc-2.38/configure --host=$TARGET --prefix=$PREFIX/$TARGET --with-headers=$PREFIX/$TARGET/include --enable-multilib --disable-werror
 make -j $JOBS
 make install -j $JOBS
 cd ../..
@@ -125,7 +125,8 @@ cd ../..
 ```
 mkdir -p build/gcc-final
 cd build/gcc-final
-../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c,c++ --disable-nls --with-glibc-version=2.38 --with-sysroot=$PREFIX/$TARGET --enable-shared --enable-threads=posix --enable-libatomic
+../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c,c++ --disable-nls --with-glibc-version=2.38 --with-sysroot=$PREFIX/$TARGET --enable-shared --enable-threads=posix --enable-libatomic --with-arch=armv7-a --with-cpu=cortex-a7 --with-fpu=vfpv4-d16 --with-float=hard --with-abi=aapcs-linux
+
 make -j $JOBS
 make install -j $JOBS
 cd ../..
