@@ -54,7 +54,6 @@ cd ..
 cd src
 wget https://ftp.gnu.org/gnu/gcc/gcc-13.2.0/gcc-13.2.0.tar.xz
 tar xf gcc-13.2.0.tar.xz
-# GCC requires prerequisites (GMP, MPFR, MPC); download them via GCC's script:
 cd gcc-13.2.0
 contrib/download_prerequisites
 cd ../..
@@ -78,15 +77,10 @@ cd ..
 ```
 mkdir -p build/binutils
 cd build/binutils
-../../src/binutils-2.40/configure \
-  --target=$TARGET \
-  --prefix=$PREFIX \
-  --enable-multilib \          # Support multiple ARM variants (e.g., ARMv7, ARMv6)
-  --disable-nls \              # Disable native language support (faster build)
-  --disable-werror             # Ignore non-fatal warnings
+../../src/binutils-2.40/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --disable-nls --disable-werror
 make -j $JOBS
 make install -j $JOBS
-cd ../..  # Return to build root
+cd ../..
 
 ```
 
@@ -95,16 +89,8 @@ cd ../..  # Return to build root
 ```
 mkdir -p build/gcc-bootstrap
 cd build/gcc-bootstrap
-../../src/gcc-13.2.0/configure \
-  --target=$TARGET \
-  --prefix=$PREFIX \
-  --enable-multilib \
-  --enable-languages=c,c++ \   # Build C and C++ compilers
-  --disable-nls \
-  --without-headers \           # No libc headers yet (bootstrap)
-  --with-newlib \               # Use minimal newlib for bootstrap (temporary)
-  --disable-shared              # Disable shared libraries (bootstrap)
-make -j $JOBS all-gcc  # Build only GCC (not libs)
+../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c,c++ --disable-nls --without-headers --with-newlib       --disable-shared 
+make -j $JOBS all-gcc
 make install-gcc -j $JOBS
 cd ../..
 cd src/linux-headers
@@ -112,29 +98,13 @@ make ARCH=arm INSTALL_HDR_PATH=$PREFIX/$TARGET headers_install
 cd ../..
 mkdir -p build/glibc
 cd build/glibc
-../../src/glibc-2.38/configure \
-  --target=$TARGET \
-  --prefix=$PREFIX/$TARGET \    # Install to toolchain's target directory
-  --host=$TARGET \              # Cross-compiling GLIBC itself
-  --with-headers=$PREFIX/$TARGET/include \  # Linux headers path
-  --enable-multilib \
-  --disable-werror
+../../src/glibc-2.38/configure --target=$TARGET --prefix=$PREFIX/$TARGET --host=$TARGET --with-headers=$PREFIX/$TARGET/include --enable-multilib --disable-werror
 make -j $JOBS
 make install -j $JOBS
 cd ../..
 mkdir -p build/gcc-final
 cd build/gcc-final
-../../src/gcc-13.2.0/configure \
-  --target=$TARGET \
-  --prefix=$PREFIX \
-  --enable-multilib \
-  --enable-languages=c,c++ \
-  --disable-nls \
-  --with-glibc-version=2.38 \   # Match GLIBC version
-  --with-sysroot=$PREFIX/$TARGET \  # Set sysroot to GLIBC install path
-  --enable-shared \             # Enable shared libraries (e.g., libstdc++)
-  --enable-threads=posix \      # POSIX threads support
-  --enable-libatomic            # Atomic operations library
+../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --enable-multilib --enable-languages=c,c++ --disable-nls --with-glibc-version=2.38 --with-sysroot=$PREFIX/$TARGET --enable-shared --enable-threads=posix --enable-libatomic
 make -j $JOBS
 make install -j $JOBS
 cd ../..
