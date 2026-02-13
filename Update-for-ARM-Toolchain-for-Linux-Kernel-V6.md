@@ -11,9 +11,11 @@ Download and install a newer toolchain, v13.2.0.   The older gcc-arm-linux-gnuea
 Building the arm toolchain is based on instructions found at:
 https://linuxvox.com/blog/building-arm-gnu-cross-compiler/
 
-1.  Uninstall the older arm toolchain (if installed)
+1.  Uninstall the older arm toolchain (if installed) & Install required tools (if you don't have them already)
 
 ```
+sudo apt update
+sudo apt install -y build-essential git wget curl texinfo bison flex gawk libgmp-dev libmpfr-dev libmpc-dev zlib1g-dev libisl-dev libncurses5-dev libc6-dev-i386
 sudo apt purge -y gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf
 
 ```
