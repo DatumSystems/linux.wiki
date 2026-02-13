@@ -12,11 +12,14 @@ Building the arm toolchain is based on instructions found at:
 https://linuxvox.com/blog/building-arm-gnu-cross-compiler/
 
 1.  Uninstall the older arm toolchain (if installed)
+
 ```
 sudo apt purge -y gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf
 
 ```
+
 2.  Set environment for build
+
 ```
 TARGET=arm-linux-gnueabihf
 PREFIX=$HOME/arm-cross-toolchain
@@ -24,14 +27,19 @@ JOBS=$(nproc)
 export PATH=$PREFIX/bin:$PATH
 
 ```
+
 3.  Create directories for build
+
 ```
 mkdir -p $HOME/arm-toolchain-build/{src,build}
 cd $HOME/arm-toolchain-build
 
 ```
+
 4.  Get source code
-4.1.  Binutils
+
+    4.1.  Binutils
+
 ```
 cd src
 wget https://ftp.gnu.org/gnu/binutils/binutils-2.40.tar.xz
@@ -39,7 +47,9 @@ tar xf binutils-2.40.tar.xz
 cd ..
 
 ```
-4.2 GCC
+
+    4.2 GCC
+
 ```
 cd src
 wget https://ftp.gnu.org/gnu/gcc/gcc-13.2.0/gcc-13.2.0.tar.xz
@@ -50,21 +60,22 @@ contrib/download_prerequisites
 cd ../..
 
 ```
-4.3 Kernel headers
-```
-cd src
-git clone --branch v6.6 --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git linux-headers
-cd ..
+
+    4.3 Kernel headers
 
 ```
 cd src
+git clone --branch v6.6 --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git linux-headers
 wget https://ftp.gnu.org/gnu/glibc/glibc-2.38.tar.xz
 tar xf glibc-2.38.tar.xz
 cd ..
 
 ```
+
 5.  Build it all
-5.1 Binutils
+
+    5.1 Binutils
+
 ```
 mkdir -p build/binutils
 cd build/binutils
@@ -79,7 +90,9 @@ make install -j $JOBS
 cd ../..  # Return to build root
 
 ```
-5.2 GCC/GLIBC (We need to bootstrap the build, so GCC is built twice).
+
+    5.2 GCC/GLIBC (We need to bootstrap the build, so GCC is built twice).
+
 ```
 mkdir -p build/gcc-bootstrap
 cd build/gcc-bootstrap
