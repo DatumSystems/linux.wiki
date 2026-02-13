@@ -86,7 +86,7 @@ cd ../..
 
 ```
 
-5.2 GCC/GLIBC (We need to bootstrap the build, so GCC is built twice).
+5.2 GCC Bootstrap
 
 ```
 mkdir -p build/gcc-bootstrap
@@ -95,9 +95,14 @@ cd build/gcc-bootstrap
 make -j $JOBS all-gcc
 make install-gcc -j $JOBS
 cd ../..
+```
+
+5.3 Linux Headers
 cd src/linux-headers
 make ARCH=arm INSTALL_HDR_PATH=$PREFIX/$TARGET headers_install
 cd ../..
+
+5.4 Full GCC 
 mkdir -p build/glibc
 cd build/glibc
 ../../src/glibc-2.38/configure --target=$TARGET --prefix=$PREFIX/$TARGET --host=$TARGET --with-headers=$PREFIX/$TARGET/include --enable-multilib --disable-werror
