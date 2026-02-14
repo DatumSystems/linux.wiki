@@ -93,7 +93,7 @@ cd ../..
 ```
 mkdir -p build/gcc-bootstrap
 cd build/gcc-bootstrap
-../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX -disable-nls --disable-multilib --enable-languages=c --without-headers --disable-shared  --disable-threads --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libssp --disable-libvtv  --disable-libstdcxx --with-arch=armv7-a --with-cpu=cortex-a7 --with-fpu=vfpv4-d16 --with-float=hard --with-abi=aapcs-linux
+../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX -disable-nls --disable-multilib --enable-languages=c --without-headers --disable-shared  --disable-threads --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libssp --disable-libvtv  --disable-libstdcxx --with-cpu=cortex-a7 --with-fpu=vfpv4-d16 --with-float=hard --with-abi=aapcs-linux
 make -j $JOBS all-gcc
 make install-gcc -j $JOBS
 make all-target-libgcc -j $JOBS
@@ -115,7 +115,7 @@ We install glibc into $PREFIX/$TARGET, which acts at the sysroot for the final G
 ```
 mkdir -p build/glibc
 cd build/glibc
-../../src/glibc-2.38/configure --host=$TARGET --build=$(gcc -dumpmachine) --prefix=$PREFIX/$TARGET --with-headers=$PREFIX/$TARGET/include --disable-werror
+../../src/glibc-2.38/configure --host=$TARGET --build=$(gcc -dumpmachine) --prefix=/usr --with-sysroot=$PREFIX/$TARGET --with-headers=$PREFIX/$TARGET/usr/include --disable-werror
 make -j $JOBS
 make install -j $JOBS
 cd ../..
@@ -125,14 +125,12 @@ cd ../..
 ```
 mkdir -p build/gcc-final
 cd build/gcc-final
-../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --disable-nls --disable-multilib --enable-languages=c,c++ --with-sysroot=$PREFIX/$TARGET --enable-shared --enable-threads=posix --enable-libatomic --with-arch=armv7-a --with-cpu=cortex-a7 --with-fpu=vfpv4-d16 --with-float=hard --with-abi=aapcs-linux
-
+../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX --disable-nls --disable-multilib --enable-languages=c,c++ --with-sysroot=$PREFIX/$TARGET --enable-shared --enable-threads=posix --enable-libatomic --with-cpu=cortex-a7 --with-fpu=vfpv4-d16 --with-float=hard --with-abi=aapcs-linux
 make -j $JOBS
 make install -j $JOBS
 cd ../..
 
 ```
-
 
 6.  Verify install
 
@@ -141,6 +139,8 @@ $TARGET-gcc --version
 $TARGET-gcc -print-sysroot
 ls $PREFIX/$TARGET/lib
 ls $PREFIX/lib/gcc/$TARGET/13.2.0
+```
+You shoud get:
 ```
 
 
