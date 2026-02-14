@@ -93,7 +93,7 @@ cd ../..
 ```
 mkdir -p build/gcc-bootstrap
 cd build/gcc-bootstrap
-../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX -disable-nls --disable-multilib --enable-languages=c ---without-headers --disable-shared  --disable-threads --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libssp --disable-libvtv  --disable-libstdcxx --with-arch=armv7-a --with-cpu=cortex-a7 --with-fpu=vfpv4-d16 --with-float=hard --with-abi=aapcs-linux
+../../src/gcc-13.2.0/configure --target=$TARGET --prefix=$PREFIX -disable-nls --disable-multilib --enable-languages=c --without-headers --disable-shared  --disable-threads --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libssp --disable-libvtv  --disable-libstdcxx --with-arch=armv7-a --with-cpu=cortex-a7 --with-fpu=vfpv4-d16 --with-float=hard --with-abi=aapcs-linux
 make -j $JOBS all-gcc
 make install-gcc -j $JOBS
 make all-target-libgcc -j $JOBS
