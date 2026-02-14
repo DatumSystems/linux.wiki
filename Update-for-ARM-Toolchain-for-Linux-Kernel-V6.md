@@ -105,13 +105,13 @@ cd ../..
 
 ```
 cd src/linux-headers
-make ARCH=arm INSTALL_HDR_PATH=$PREFIX/$TARGET headers_install
+make ARCH=arm INSTALL_HDR_PATH=$PREFIX/$TARGET/usr headers_install
 cd ../..
 ```
 
 5.4 GLIBC
 
-We install glibc into $PREFIX/$TARGET, which acts at the sysroot for the final GCC.
+We install glibc into $PREFIX/$TARGET/usr, as $PREFIX/$TARGET acts at the sysroot for the final GCC.
 ```
 mkdir -p build/glibc
 cd build/glibc
