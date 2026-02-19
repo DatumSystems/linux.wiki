@@ -13,6 +13,8 @@ This document describes how to build a modern, optimized **ARM hard‑float (arm
 | Component | Value |
 |----------|-------|
 | CPU | ARM Cortex‑A7 |
+[arm-cross-compiler-v13.2.0-install.sh](https://github.com/user-attachments/files/25428661/arm-cross-compiler-v13.2.0-install.sh)
+
 | Architecture | ARMv7‑A |
 | FPU | VFPv4‑D16 |
 | ABI | Hard‑float (gnueabihf) |
