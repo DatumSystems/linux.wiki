@@ -1,0 +1,62 @@
+---
+
+## Page 1 — Branch and Tag Convention
+
+**The idea:** three kinds of branch, each with one job. Vendor branches hold only what came from outside (ST + stable kernel). Product branches hold our work. `master` is a pointer to whichever tag is currently shipping from the factory.
+
+| Ref | What it is | Rules |
+|---|---|---|
+| `brick-<ver>` | Product branch for a kernel line (`brick-5.4`, `brick-5.15`, `brick-6.6`) | Only receives merges **from** `vendor/*`; gets the release tags |
+| `vendor/stm32mp-<ver>` | ST's release + stable kernel updates. Nothing Datum-specific | Merges only. Never delete it |
+| `dev/<topic>` | Scratch / work in progress | Delete when merged |
+| `master` | Points at the commit of the latest factory release tag | Only moved forward, to a tagged commit |
+| `v<kernel>-datum.<N>` tags | Releases. Buildroot pins these | **Immutable** — never move or delete |
+
+**Two rules that prevent every problem we've had:**
+
+1. Datum work never goes on a `vendor/*` branch, and stable/ST never gets merged straight into `brick-*`. It always goes `st`/`stable` → `vendor/*` → `brick-*`.
+2. Only `origin` ever owns our tags. No other remote's refspec mentions `refs/tags/`.
+
+**Remotes — set up once, never edited again**
+
+```bash
+git remote -v
+# origin  git@github.com:DatumSystems/linux.git   (fetch + push)
+# st      https://github.com/STMicroelectronics/linux.git  (fetch; push = no_push)
+# stable  https://github.com/gregkh/linux.git              (fetch; push = no_push)
+```
+
+`st` and `stable` are fetch-only (`pushurl = no_push`), and neither has a tag refspec — so a fetch can never create, move, or delete a Datum tag.
+
+**Getting a tag** — always by name:
+
+```bash
+git ls-remote --tags st 'v6.6-stm32mp*'      # ask what exists
+git fetch st tag v6.6-stm32mp-r4             # then pull just that one
+git fetch stable tag v6.6.166
+```
+
+**Always merge tags, never branch tips.** ST's branch keeps moving after a release; the tag is the release.
+
+**Starting a new kernel line** (e.g. 6.18):
+
+```bash
+git fetch st tag v6.18-stm32mp-r1
+git branch vendor/stm32mp-6.18 v6.18-stm32mp-r1
+git push -u origin vendor/stm32mp-6.18
+git branch brick-6.18 vendor/stm32mp-6.18
+git push -u origin brick-6.18
+```
+
+**Releases** — tag on the product branch, then move `master` to it:
+
+```bash
+git checkout brick-6.6
+git tag -a v6.6.166-datum.10 -m "6.6.166 + ST r4, kTLS fix"
+git push origin brick-6.6 v6.6.166-datum.10
+git branch -f master 'v6.6.166-datum.10^{commit}'
+git push --force-with-lease origin master
+```
+
+Then bump the pin in `nerves_system_brick`: `BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="v6.6.166-datum.10"`.
+
