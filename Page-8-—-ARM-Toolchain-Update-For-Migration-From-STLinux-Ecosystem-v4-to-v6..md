@@ -1,6 +1,9 @@
 # 🛠️ Building an STM32MP157 ARM Cross‑Compiler Toolchain  
 **GCC 13.2.0 · glibc 2.38 · Linux Headers 6.6 · Binutils 2.40**
 
+## Why
+When working on the kernel, using VSCode with clangd will flag syntax and other compiler errors automatically.   This requires a compile_commands.json file be created by building the kernel outside of buildroot.   So the cross-compiler that is used by Nerves (Buildroot) is needed on the local computer.  This page describes how to download, compile, and install said cross-compiler.
+
 ## Overview
 We are upgrading our Linux ecosystem from **STMicro v4.1 → v6.6**, which requires a modern cross‑compiler capable of building Linux kernel 6.x and associated userland. The existing Nerves toolchain (GCC 9.2.0) and Ubuntu’s packaged `gcc-arm-linux-gnueabihf` are too old and lack support for required kernel build flags.   We will install the toolchain locally for use with clangd while doing kernel modifications.
 
