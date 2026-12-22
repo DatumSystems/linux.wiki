@@ -1,4 +1,4 @@
-# Page 4 — Setting Up a Fresh Clone
+# Page 5 — Setting Up a Fresh Clone
 
 For a new machine, or replacing a working copy. Clone **your** repo (`origin`); never clone ST's or gregkh's.
 
