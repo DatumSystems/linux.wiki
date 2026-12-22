@@ -6,11 +6,18 @@
 
 | Ref | What it is | Rules |
 |---|---|---|
-| `brick-<ver>` | Product branch for a kernel line (`brick-5.4`, `brick-5.15`, `brick-6.6`) | Only receives merges **from** `vendor/*`; gets the release tags |
-| `vendor/stm32mp-<ver>` | ST's release + stable kernel updates. Nothing Datum-specific | Merges only. Never delete it |
-| `dev/<topic>` | Scratch / work in progress | Delete when merged |
-| `master` | Points at the commit of the latest factory release tag | Only moved forward, to a tagged commit |
-| `v<kernel>-datum.<N>` tags | Releases. Buildroot pins these | **Immutable** — never move or delete |
+| `brick-<ver>` | Product branch for a kernel line (`brick-5.4`, `brick-5.15`, `brick-6.6`) | Only receives merges **from** `vendor/*` and PRs from `dev/*`; gets the release tags |
+| `vendor/stm32mp-<ver>` | Our integration branch: ST's release + stable updates. Nothing Datum-specific | Merges only. Never delete it |
+| `dev/<topic>` | Scratch / work in progress, cut from `brick-<ver>` | Delete when merged |
+| `master` | Points at the commit of the latest factory release tag | Only moves to a tagged commit; a new kernel line is a deliberate `--force-with-lease` move |
+| `v<kernel>-datum.<N>` tags | Our releases. Buildroot pins these | **Immutable** — never move or delete |
+| `st/v<ver>-stm32mp` | Remote-tracking ref for ST's kernel branch (e.g. `st/v6.6-stm32mp`) | Read-only: fetch only. Not a local branch — never commit, never push |
+| `stable/linux-<ver>.y` | Remote-tracking ref for a stable kernel branch (e.g. `stable/linux-6.6.y`) | Read-only: fetch only. Not a local branch |
+
+
+> `st/*` and `stable/*` are remote-tracking refs created by the fetch refspecs — see them with `git branch -r`, not `git branch`. If you need to look at ST's tree, `git switch --detach st/v6.6-stm32mp`; never create a local branch with that name.
+
+> Upstream release tags (`v6.6-stm32mp-r3.1` from ST, `v6.6.166` from stable) are fetched by name when wanted — `git fetch st tag v6.6-stm32mp-r3.1`. No remote except `origin` has a tag refspec, so only our `-datum.` tags are ever added or removed automatically.
 
 **Two rules that prevent every problem we've had:**
 
