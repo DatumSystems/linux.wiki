@@ -60,3 +60,40 @@ git push --force-with-lease origin master
 
 Then bump the pin in `nerves_system_brick`: `BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="v6.6.166-datum.10"`.
 
+### How it works
+
+1. **The `stable` branch is never changed by Datum.** ✅ Correct — but be precise: `stable/linux-6.6.y` isn't a branch in our repo at all, it's a remote-tracking ref, read-only, plus `pushurl = no_push` so a push fails. Stable *changes* do come in — merged into our vendor branch, never onto stable's branch.
+
+2. **`st` branches may be changed by Datum** ❌ — never. `st/v6.6-stm32mp` is also a read-only remote-tracking ref. What Datum changes is our **`vendor/stm32mp-<ver>`** branch, which is where ST's release and stable's updates are merged together.
+
+3. **`brick-*` only merges from `st` branches** ❌ — from **`vendor/stm32mp-<ver>`**, and from `dev/*` topic branches via PR. Never directly from `st/` or `stable/`.
+
+## The vocabulary that makes it click
+
+| Name | Whose | Can Datum change it? |
+|---|---|---|
+| `st/v6.6-stm32mp`, `stable/linux-6.6.y` | ST / Greg, seen through our clone | **No** — remote-tracking refs, updated only by fetching |
+| `vendor/stm32mp-6.6` | **Ours** (on `origin`) | Yes — merges of ST tags and stable tags. No product commits |
+| `brick-6.6` | **Ours** | Yes — merges from `vendor/*` only, plus PRs from `dev/*` |
+| `dev/<topic>` | Ours, scratch | Yes — cut from `brick-*`, merged back into `brick-*`, then deleted |
+| `master` | Ours | Moved only to a release tag's commit |
+
+## The three statements, rewritten
+
+1. `st/*` and `stable/*` are read-only views of other people's repos. Fetching moves them; nothing we do changes them.
+2. `vendor/stm32mp-<ver>` is ours, and it is *only* ST + stable merges. This is the branch that "absorbs" upstream changes.
+3. `brick-<ver>` merges from `vendor/stm32mp-<ver>` (and from `dev/*` PRs). It never merges from `st/` or `stable/` directly.
+
+## Picture
+
+```mermaid
+flowchart LR
+    ST["st/v6.6-stm32mp<br/>read-only"] --> V["vendor/stm32mp-6.6<br/>ours · merges only"]
+    SB["stable/linux-6.6.y<br/>read-only"] --> V
+    D["dev/&lt;topic&gt;<br/>ours · scratch"] --> B
+    V --> B["brick-6.6<br/>ours · product"]
+    B --> T["v6.6.129-datum.9<br/>tag · immutable"]
+    T -.-> M["master<br/>pointer"]
+```
+
+The one-sentence version: **upstream refs are read-only; `vendor/` absorbs upstream; `brick-` is the product; tags record releases.** Nothing from `st` or `stable` reaches `brick-` except through `vendor/`.
