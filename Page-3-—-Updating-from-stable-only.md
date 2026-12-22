@@ -17,7 +17,9 @@ git log --oneline v6.6.129..v6.6.166 -- \
   drivers/serial/stm32* drivers/spi/spi-stm32* drivers/i2c/busses/i2c-stm32* \
   drivers/iio/adc/stm32* drivers/crypto/stm32/ drivers/pinctrl/stm32/ \
   drivers/rpmsg/ drivers/remoteproc/ drivers/tee/ \
-  arch/arm/boot/dts/st/ arch/arm/mach-stm32/
+  drivers/mmc/ drivers/usb/ drivers/net/phy/ drivers/net/8021q/ \
+  drivers/nvmem/ drivers/mfd/ drivers/hwspinlock/ drivers/watchdog/ drivers/rtc/ \
+  net/tls/ net/core/ net/8021q/ drivers/base/ drivers/of/ fs/ kernel/arch/arm/boot/dts/st/ arch/arm/mach-stm32/
 
 # 3. Conflict surface = files both sides touched
 comm -12 <(git diff --name-only v6.6.129 v6.6.166 | sort) \
