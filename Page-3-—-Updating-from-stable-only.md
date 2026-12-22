@@ -23,3 +23,23 @@ git log --oneline v6.6.129..v6.6.166 -- \
 comm -12 <(git diff --name-only v6.6.129 v6.6.166 | sort) \
          <(git diff --name-only v6.6.129 vendor/stm32mp-6.6 | sort)
 
+# 4. Merge (rehearse first if the list above is long)
+git checkout vendor/stm32mp-6.6
+git merge --no-commit --no-ff v6.6.166     # review; then either commit or:
+# git merge --abort
+git commit                                   # once happy
+
+# 5. Push the vendor branch
+git push origin vendor/stm32mp-6.6
+```
+
+**Only stable, never ST, in this merge** — one merge, one reason. If a modem peripheral misbehaves afterwards you need to know which of the two caused it.
+
+**After a stable merge, check `.config`:** new Kconfig symbols can change behaviour at their defaults.
+
+```bash
+make olddefconfig
+git diff .config        # expect changes only in the symbols you know about
+```
+
+There are no loadable modules in our kernel (`CONFIG_MODULES` is not set), so there is no module rebuild step — unlike most stable-update guides.
